@@ -1,0 +1,11 @@
+# Netlify: Next.js uygulaması web/ klasöründe. Netlify Next.js çalışma zamanını otomatik kullanır.
+[build]
+  base    = "web"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Tarayıcıya açık olacak şekilde tasarlanmış değerler (güvenlik RLS + RPC ile). Gizli anahtar BURAYA yazılmaz.
+  NEXT_PUBLIC_SUPABASE_URL = "https://gjfcdcuswhsnqqotdkic.supabase.co"
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Jrv7u1UM0rovXzfPADjN2w_1wxitNm2"
