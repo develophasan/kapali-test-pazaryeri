@@ -4,6 +4,10 @@
   command = "npm run build"
   publish = ".next"
 
+# Next.js çalışma zamanı (SSR, middleware, route handler'lar → Netlify Functions)
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [build.environment]
   NODE_VERSION = "22"
   # Tarayıcıya açık olacak şekilde tasarlanmış değerler (güvenlik RLS + RPC ile). Gizli anahtar BURAYA yazılmaz.
