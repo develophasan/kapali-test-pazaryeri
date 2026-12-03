@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   TestKampı tasarım sistemi — "graphite + mint"
+   Koyu, yoğun, panel odaklı. Tüm renkler buradaki token'lardan gelir.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #0e0f10;
+  --color-surface: #151617;
+  --color-surface-2: #1b1c1e;
+  --color-surface-3: #222326;
+  --color-line: #26272a;
+  --color-line-strong: #34363a;
+  --color-fg: #ececec;
+  --color-fg-2: #b3b5b9;
+  --color-muted: #7b7e84;
+  --color-brand: #3fd19a;
+  --color-brand-2: #2bb383;
+  --color-brand-fg: #06140e;
+  --color-brand-soft: #3fd19a1a;
+  --color-warn: #f2a93b;
+  --color-danger: #f0645c;
+  --color-info: #5ba8f5;
+  --color-violet: #a48bfa;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html { color-scheme: dark; }
+body { background: var(--color-bg); color: var(--color-fg); font-feature-settings: "cv11", "ss01"; }
+
+::selection { background: #3fd19a40; }
+
+/* İnce, panel tarzı kaydırma çubuğu */
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+/* Landing arka plan ızgarası */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.glow { background: radial-gradient(600px 240px at 50% 0%, #3fd19a22, transparent 70%); }
