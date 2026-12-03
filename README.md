@@ -10,6 +10,10 @@ Google Play kapalı test şartını (12 tester / 14 gün) gerçek tester'larla k
 | `web/` | Next.js yayıncı / tester / admin paneli |
 | `android/` | Kotlin + Compose Companion uygulaması |
 
+## Canlı
+
+Web paneli Netlify'da: https://kapali-test-pazaryeri.netlify.app (her `main` push'unda otomatik yayınlanır; ayarlar `netlify.toml`).
+
 ## Supabase
 
 | | |
