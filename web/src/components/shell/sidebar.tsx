@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import {
   LayoutDashboard, PlusSquare, FlaskConical, Smartphone, ShieldCheck, Wallet, FileText, LogOut, Menu, X,
+  Users, Megaphone, Banknote, CalendarCheck, Activity, Inbox,
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
@@ -56,7 +57,13 @@ export function Sidebar({ role, email, name, campaigns, signOut }: {
         </Section>
         {role === "admin" && (
           <Section title="Yönetim">
-            <Item href="/admin" icon={ShieldCheck} active={path === "/admin"}>Admin</Item>
+            <Item href="/admin" icon={ShieldCheck} active={path === "/admin"}>Genel bakış</Item>
+            <Item href="/admin/islemler" icon={Inbox} active={path.startsWith("/admin/islemler")}>İşlem kuyruğu</Item>
+            <Item href="/admin/uyeler" icon={Users} active={path.startsWith("/admin/uyeler")}>Üyeler</Item>
+            <Item href="/admin/ilanlar" icon={Megaphone} active={path.startsWith("/admin/ilanlar")}>Tüm ilanlar</Item>
+            <Item href="/admin/odemeler" icon={Banknote} active={path.startsWith("/admin/odemeler")}>Ödemeler</Item>
+            <Item href="/admin/checkinler" icon={CalendarCheck} active={path.startsWith("/admin/checkinler")}>{"Check-in'ler"}</Item>
+            <Item href="/admin/etkinlik" icon={Activity} active={path.startsWith("/admin/etkinlik")}>Etkinlik</Item>
           </Section>
         )}
         <Section title="Kaynaklar">

@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 
 const LABELS: Record<string, string> = {
   yayinci: "Yayıncı", yeni: "Yeni ilan", ilan: "İlan", tester: "Tester", admin: "Admin", uygulama: "Android uygulaması",
+  uyeler: "Üyeler", ilanlar: "İlanlar", odemeler: "Ödemeler", checkinler: "Check-in'ler", islemler: "İşlem kuyruğu", etkinlik: "Etkinlik",
 };
 
 export function Topbar({ titles }: { titles: Record<string, string> }) {

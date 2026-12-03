@@ -14,6 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_actions: {
+        Row: {
+          action: string
+          admin_id: string
+          created_at: string
+          details: NonNullable<Json>
+          id: number
+          target_id: string | null
+          target_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          admin_id: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: never
+          target_id?: string | null
+          target_type: string
+        }
+        Update: {
+          action?: string
+          admin_id?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: never
+          target_id?: string | null
+          target_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_actions_admin_id_fkey"
+            columns: ["admin_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_releases: {
+        Row: {
+          apk_url: string
+          created_at: string
+          min_supported_code: number
+          notes: string | null
+          version_code: number
+          version_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          apk_url: string
+          created_at?: string
+          min_supported_code?: number
+          notes?: string | null
+          version_code: number
+          version_name: string
+        }
+        Update: {
+          apk_url?: string
+          created_at?: string
+          min_supported_code?: number
+          notes?: string | null
+          version_code?: number
+          version_name?: string
+        }
+        Relationships: []
+      }
       campaign_assignments: {
         Row: {
           campaign_id: string
@@ -374,6 +441,8 @@ export type Database = {
           play_store_gmail: string | null
           preferred_currency: Database["public"]["Enums"]["currency_code"]
           role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspended_reason: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -389,6 +458,8 @@ export type Database = {
           play_store_gmail?: string | null
           preferred_currency?: Database["public"]["Enums"]["currency_code"]
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
+          suspended_reason?: string | null
           updated_at?: string
         }
         Update: {
@@ -403,6 +474,8 @@ export type Database = {
           play_store_gmail?: string | null
           preferred_currency?: Database["public"]["Enums"]["currency_code"]
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
+          suspended_reason?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -810,6 +883,15 @@ export type Database = {
         Args: { p_assignment: string; p_reason: string }
         Returns: undefined
       }
+      _log_admin: {
+        Args: {
+          p_action: string
+          p_details?: Json
+          p_target: string
+          p_type: string
+        }
+        Returns: undefined
+      }
       _wallet_move: {
         Args: {
           p_amount: number
@@ -823,9 +905,154 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_activity: {
+        Args: { p_kind?: string; p_limit?: number; p_user?: string }
+        Returns: {
+          actor_id: string
+          actor_name: string
+          amount: number
+          at: string
+          currency: string
+          kind: string
+          ref_id: string
+          ref_type: string
+          summary: string
+        }[]
+      }
+      admin_add_note: {
+        Args: { p_note: string; p_user: string }
+        Returns: undefined
+      }
       admin_mark_campaign_paid: {
         Args: { p_campaign: string; p_reference?: string }
-        Returns: Database["public"]["Tables"]["test_campaigns"]["Row"]
+        Returns: {
+          app_name: string
+          buffer_testers: number | null
+          completed_at: string | null
+          created_at: string
+          currency: Database["public"]["Enums"]["currency_code"]
+          daily_min_seconds: number
+          description: string | null
+          duration_days: number
+          end_date: string | null
+          id: string
+          is_retest: boolean
+          micro_questions: NonNullable<Json>
+          opt_in_android_url: string | null
+          opt_in_web_url: string | null
+          package_name: string
+          package_tier: Database["public"]["Enums"]["package_tier"]
+          paid_with_credit: boolean
+          parent_campaign_id: string | null
+          price_amount: number
+          publisher_id: string
+          recruiting_started_at: string | null
+          required_days: number
+          required_testers: number
+          reward_per_day: number
+          start_date: string | null
+          status: Database["public"]["Enums"]["campaign_status"]
+          testing_instructions: string | null
+          total_testers: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "test_campaigns"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_members: {
+        Args: {
+          p_limit?: number
+          p_role?: Database["public"]["Enums"]["user_role"]
+          p_search?: string
+          p_status?: string
+        }
+        Returns: {
+          badge_label: string
+          campaigns_published: number
+          checkins: number
+          country_code: string
+          created_at: string
+          credit_balance: number
+          device_count: number
+          email: string
+          full_name: string
+          id: string
+          last_checkin: string
+          paid_try: number
+          paid_usd: number
+          play_store_gmail: string
+          risky_device: boolean
+          role: Database["public"]["Enums"]["user_role"]
+          star_rating: number
+          suspended_at: string
+          tests_active: number
+          tests_completed: number
+          tests_dropped: number
+          tests_joined: number
+          trust_score: number
+          try_available: number
+          try_pending: number
+          usd_available: number
+          usd_pending: number
+        }[]
+      }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_set_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["user_role"]
+          p_user: string
+        }
+        Returns: {
+          company_name: string | null
+          country_code: string | null
+          created_at: string
+          credit_balance: number
+          email: string
+          full_name: string | null
+          id: string
+          kvkk_consent_at: string | null
+          play_store_gmail: string | null
+          preferred_currency: Database["public"]["Enums"]["currency_code"]
+          role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspended_reason: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_suspended: {
+        Args: { p_reason?: string; p_suspended: boolean; p_user: string }
+        Returns: {
+          company_name: string | null
+          country_code: string | null
+          created_at: string
+          credit_balance: number
+          email: string
+          full_name: string | null
+          id: string
+          kvkk_consent_at: string | null
+          play_store_gmail: string | null
+          preferred_currency: Database["public"]["Enums"]["currency_code"]
+          role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspended_reason: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       app_today: { Args: Record<PropertyKey, never>; Returns: string }
       badge_for_score: {

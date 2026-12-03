@@ -4,6 +4,7 @@ package app.testkampi.companion.data
 object Errors {
     private val MESSAGES = linkedMapOf(
         "not_authenticated" to "Oturumun kapanmış, tekrar giriş yap.",
+        "account_suspended" to "Hesabın askıya alındı. Destek ile iletişime geç.",
         "emulator_not_allowed" to "Emülatörler kabul edilmiyor; gerçek bir Android cihaz gerekli.",
         "device_bound_to_another_account" to "Bu cihaz başka bir hesaba bağlı.",
         "assignment_not_found" to "Test kaydı bulunamadı.",

@@ -32,6 +32,12 @@ const MESSAGES: Record<string, string> = {
   retest_already_requested: "Bu ilan için zaten tekrar test talebi var.",
   request_not_pending: "Talep artık beklemede değil.",
   payment_mismatch: "Ödeme tutarı veya para birimi uyuşmuyor.",
+  account_suspended: "Hesabın askıya alındı. Destek ile iletişime geç.",
+  cannot_demote_self: "Kendi admin yetkini kaldıramazsın.",
+  cannot_suspend_self: "Kendi hesabını askıya alamazsın.",
+  suspension_reason_required: "Askıya alma için gerekçe yaz (en az 3 karakter).",
+  user_not_found: "Kullanıcı bulunamadı.",
+  note_required: "Not boş olamaz.",
 };
 
 export function errorMessage(err: unknown): string {

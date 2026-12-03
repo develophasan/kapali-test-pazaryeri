@@ -21,7 +21,7 @@ Web paneli Netlify'da: https://kapali-test-pazaryeri.netlify.app (her `main` pus
 | Proje | `kapali-test-pazaryeri` (ref `gjfcdcuswhsnqqotdkic`, eu-central-1, Free plan) |
 | API URL | https://gjfcdcuswhsnqqotdkic.supabase.co |
 | Dashboard | https://supabase.com/dashboard/project/gjfcdcuswhsnqqotdkic |
-| Uygulanan migration'lar | `001_initial_schema`, `002_storage`, `003_cron`, `004_hardening`, `005_admin_manual_payment`, `006_app_releases` |
+| Uygulanan migration'lar | `001_initial_schema`, `002_storage`, `003_cron`, `004_hardening`, `005_admin_manual_payment`, `006_app_releases`, `007_admin_panel` |
 | Edge Functions | `generate-report` (rapor + PDF, yalnızca ilan sahibi / admin) |
 | Gece işi | `daily-rollover`, her gün 00:05 TR (`pg_cron`) |
 
@@ -49,8 +49,17 @@ cd web && npm install && npm run dev   # http://localhost:3000
 | `/yayinci/yeni` | 3 adımlı ilan sihirbazı |
 | `/yayinci/ilan/[id]` | Gmail listesi (kopyala/CSV), testi başlat, ısı haritası, tester'lar, cihaz dağılımı, check-in galerisi (72 sa. ret), rapor (EN/TR + PDF), tekrar test talebi |
 | `/tester` | Cüzdan, güven puanı, aktif testler, açık ilanlar, çekim, hareketler |
-| `/admin` | Havale onayı, çekim talepleri, tekrar test kararları, riskli cihazlar |
+| `/admin` | Genel bakış: üye/ilan/test sayıları, 14 günlük grafik, para akışı (tahsilat → cüzdan → çekim), son etkinlik |
+| `/admin/islemler` | İşlem kuyruğu: havale onayı, çekim talepleri, tekrar test kararları, riskli cihazlar |
+| `/admin/uyeler` | Tüm üyeler: arama, rol/durum filtresi, güven puanı, test geçmişi, bakiyeler |
+| `/admin/uyeler/[id]` | Üye detayı: rol değiştir, askıya al/kaldır, iç not; cihazlar, testler, check-in'ler, ilanlar, tahsilatlar, cüzdan defteri, çekimler, zaman çizelgesi |
+| `/admin/ilanlar` | Tüm ilanlar: durum/paket filtresi, tester doluluğu, ödeme onayı |
+| `/admin/odemeler` | Tahsilatlar, çekimler (ödendi/ret), tüm cüzdan hareketleri |
+| `/admin/checkinler` | Tüm check-in'ler + ekran görüntüleri; işaretli / reddedilen / hedef altı / benzer yorum filtresi |
+| `/admin/etkinlik` | Platformdaki her adımın tek akışı (kayıt, ilan, ödeme, katılım, check-in, düşme, çekim, admin işlemi) |
 | `/uygulama` | APK indirme + QR |
+
+Admin işlemleri (rol değişikliği, askıya alma, not, havale onayı, çekim ve tekrar test kararları) `admin_actions` tablosuna kaydedilir. Askıdaki hesap yeni ilan, katılım, check-in, cihaz ve çekim kaydı oluşturamaz.
 
 Not: "TestKampı" geçici marka adıdır. Online ödeme (iyzico/Stripe) henüz bağlı değil; admin havaleyi `/admin`'den onaylar.
 

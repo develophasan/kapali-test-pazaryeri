@@ -8,7 +8,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
-  const { data: profile } = await supabase.from("profiles").select("role, full_name, email").eq("id", user.id).single();
+  const { data: profile } = await supabase.from("profiles").select("role, full_name, email, suspended_at, suspended_reason").eq("id", user.id).single();
   if (!profile) redirect("/giris");
 
   const { data: campaigns } = profile.role !== "tester"
@@ -21,7 +21,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar role={profile.role} email={profile.email} name={profile.full_name} campaigns={campaigns ?? []} signOut={signOut} />
       <div className="lg:pl-60">
         <Topbar titles={titles} />
-        <div className="mx-auto max-w-[1200px] px-4 py-6 lg:px-8 lg:py-8">{children}</div>
+        <div className="mx-auto max-w-[1200px] px-4 py-6 lg:px-8 lg:py-8">
+          {profile.suspended_at && (
+            <div className="mb-6 rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-[13px] text-danger">
+              Hesabın askıya alındı{profile.suspended_reason ? `: ${profile.suspended_reason}` : "."} Yeni ilan açamaz, teste katılamaz ve çekim talebi gönderemezsin.
+              Mevcut kayıtların korunuyor; itiraz için destek ile iletişime geç.
+            </div>
+          )}
+          {children}
+        </div>
       </div>
     </div>
   );
